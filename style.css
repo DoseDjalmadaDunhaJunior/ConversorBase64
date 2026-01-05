@@ -57,6 +57,7 @@ body::before {
                 radial-gradient(circle at 80% 80%, rgba(0, 191, 255, 0.08) 0%, transparent 50%);
     animation: gradientShift 15s ease infinite;
     z-index: -1;
+    will-change: transform;
 }
 
 @keyframes gradientShift {
@@ -75,6 +76,7 @@ body::before {
     text-align: center;
     margin-bottom: 3rem;
     animation: fadeInDown 0.6s ease;
+    will-change: transform, opacity;
 }
 
 @keyframes fadeInDown {
@@ -106,6 +108,7 @@ body::before {
     font-size: 3rem;
     filter: drop-shadow(0 4px 12px rgba(139, 92, 246, 0.5));
     animation: float 3s ease-in-out infinite;
+    will-change: transform;
 }
 
 @keyframes float {
@@ -124,6 +127,7 @@ body::before {
     display: grid;
     gap: 2rem;
     animation: fadeIn 0.8s ease;
+    will-change: opacity;
 }
 
 @keyframes fadeIn {
@@ -139,6 +143,7 @@ body::before {
     padding: 2rem;
     box-shadow: var(--shadow-md);
     transition: all var(--transition-base);
+    will-change: box-shadow, border-color;
 }
 
 .upload-section:hover {
@@ -154,6 +159,7 @@ body::before {
     cursor: pointer;
     transition: all var(--transition-base);
     background: rgba(139, 92, 246, 0.05);
+    will-change: border-color, background, transform, box-shadow;
 }
 
 .upload-area:hover {
@@ -173,6 +179,7 @@ body::before {
     font-size: 4rem;
     margin-bottom: 1rem;
     animation: bounce 2s ease-in-out infinite;
+    will-change: transform;
 }
 
 @keyframes bounce {
@@ -204,6 +211,7 @@ body::before {
 /* Preview Container */
 .preview-container {
     animation: slideIn 0.4s ease;
+    will-change: transform, opacity;
 }
 
 @keyframes slideIn {
@@ -244,6 +252,7 @@ body::before {
     cursor: pointer;
     transition: all var(--transition-base);
     box-shadow: var(--shadow-sm);
+    will-change: background, transform, box-shadow;
 }
 
 .btn-remove:hover {
@@ -275,6 +284,7 @@ body::before {
     object-fit: contain;
     display: block;
     animation: zoomIn 0.4s ease;
+    will-change: transform, opacity;
 }
 
 @keyframes zoomIn {
@@ -307,6 +317,7 @@ body::before {
     padding: 2rem;
     box-shadow: var(--shadow-md);
     animation: slideIn 0.4s ease;
+    will-change: transform, opacity;
 }
 
 .output-header {
@@ -338,6 +349,7 @@ body::before {
     cursor: pointer;
     transition: all var(--transition-base);
     box-shadow: var(--shadow-sm);
+    will-change: transform, box-shadow;
 }
 
 .btn-copy:hover, .btn-download:hover {
@@ -375,6 +387,7 @@ body::before {
     resize: vertical;
     transition: all var(--transition-base);
     box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+    will-change: border-color, box-shadow;
 }
 
 .base64-textarea:focus {
@@ -423,6 +436,7 @@ body::before {
     transition: all var(--transition-base);
     pointer-events: none;
     z-index: 1000;
+    will-change: transform, opacity;
 }
 
 .toast.show {
@@ -434,6 +448,7 @@ body::before {
 .toast-icon {
     font-size: 1.5rem;
     animation: scaleIn 0.3s ease;
+    will-change: transform;
 }
 
 @keyframes scaleIn {
@@ -492,4 +507,16 @@ body::before {
     border-top-color: white;
     border-radius: 50%;
     animation: spin 0.6s linear infinite;
+}
+
+/* Accessibility: Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
