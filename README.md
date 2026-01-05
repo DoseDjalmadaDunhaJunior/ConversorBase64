@@ -138,6 +138,43 @@ A aplicação é totalmente responsiva e se adapta a:
 - 📱 Tablets (768px - 1024px)
 - 💻 Desktops (> 1024px)
 
+## 🚀 Processo de Build
+
+Para desenvolvimento, os arquivos `style.css` e `script.js` são utilizados. Para produção, é recomendado minificar esses arquivos para reduzir o tamanho e melhorar o tempo de carregamento.
+
+### Pré-requisitos
+
+- [Node.js](https://nodejs.org/) (versão 14 ou superior)
+- [npm](https://www.npmjs.com/) (geralmente vem com o Node.js)
+
+### Passos
+
+1. **Instalar Dependências de Desenvolvimento**
+
+   Primeiro, inicialize um projeto `npm` se ainda não tiver um:
+   ```bash
+   npm init -y
+   ```
+
+   Em seguida, instale as ferramentas de minificação:
+   ```bash
+   npm install terser cssnano-cli --save-dev
+   ```
+
+2. **Minificar os Arquivos**
+
+   Para minificar o JavaScript:
+   ```bash
+   npx terser script.js -o script.min.js
+   ```
+
+   Para minificar o CSS:
+   ```bash
+   npx cssnano style.css style.min.css
+   ```
+
+   Após executar esses comandos, os arquivos `script.min.js` e `style.min.css` serão criados ou atualizados. O `index.html` já está configurado para usar as versões minificadas.
+
 ## 🤝 Contribuindo
 
 Contribuições são bem-vindas! Sinta-se à vontade para:
