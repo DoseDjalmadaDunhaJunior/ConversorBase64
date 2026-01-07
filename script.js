@@ -57,8 +57,20 @@ function handleFile(file) {
     // Criar preview da imagem
     const reader = new FileReader();
     reader.onload = (e) => {
-        previewImage.src = e.target.result;
         currentBase64 = e.target.result;
+
+        // ⚡ Bolt: Performance Optimization & Race Condition Fix
+        // Attach the onload handler *before* setting the src to avoid a race condition
+        // where the image loads before the listener is attached. This is also more
+        // memory-efficient than creating a new Image object.
+        previewImage.onload = () => {
+            updateImageDimensions(previewImage.naturalWidth, previewImage.naturalHeight);
+            // Clean up the event listener to prevent it from firing again unnecessarily.
+            previewImage.onload = null;
+        };
+
+        // Set the src to trigger the image load and the onload handler above.
+        previewImage.src = currentBase64;
         
         // Mostrar preview e esconder upload area
         uploadArea.style.display = 'none';
@@ -69,14 +81,7 @@ function handleFile(file) {
         updateImageInfo(file);
         
         // Atualizar output base64
-        updateBase64Output(e.target.result);
-        
-        // Criar objeto de imagem para obter dimensões
-        const img = new Image();
-        img.onload = () => {
-            updateImageDimensions(img.width, img.height);
-        };
-        img.src = e.target.result;
+        updateBase64Output(currentBase64);
     };
     
     reader.readAsDataURL(file);
