@@ -122,6 +122,26 @@ A aplicação utiliza uma paleta de cores moderna em HSL para máxima flexibilid
 - **Eficiente**: Uso mínimo de memória
 - **Sem Dependências**: Não requer bibliotecas externas
 
+## 🛠️ Build Process (Opcional)
+
+Os arquivos `style.min.css` e `script.min.js` são versões minificadas dos arquivos originais para melhor performance. Se você fizer alterações nos arquivos `style.css` ou `script.js`, pode gerar as versões minificadas usando as seguintes ferramentas online ou qualquer outra de sua preferência:
+
+- **CSS Minifier**: [Toptal CSS Minifier](https://www.toptal.com/developers/cssminifier)
+- **JavaScript Minifier**: [Toptal JavaScript Minifier](https://www.toptal.com/developers/javascript-minifier)
+
+Você também pode usar ferramentas de linha de comando como `terser` e `cssnano-cli`:
+
+```bash
+# Instalar dependências (se não tiver)
+npm install -g terser cssnano-cli
+
+# Minificar JavaScript
+terser script.js -o script.min.js -c -m
+
+# Minificar CSS
+cssnano style.css > style.min.css
+```
+
 ## 🌐 Compatibilidade
 
 Testado e funcionando em:
