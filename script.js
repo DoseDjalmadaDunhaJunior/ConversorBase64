@@ -57,7 +57,6 @@ function handleFile(file) {
     // Criar preview da imagem
     const reader = new FileReader();
     reader.onload = (e) => {
-        previewImage.src = e.target.result;
         currentBase64 = e.target.result;
         
         // Mostrar preview e esconder upload area
@@ -71,12 +70,14 @@ function handleFile(file) {
         // Atualizar output base64
         updateBase64Output(e.target.result);
         
-        // Criar objeto de imagem para obter dimensões
-        const img = new Image();
-        img.onload = () => {
-            updateImageDimensions(img.width, img.height);
+        // Atribui o `onload` ANTES de `src` para evitar race conditions com
+        // imagens cacheadas, garantindo que as dimensões sempre sejam capturadas.
+        previewImage.onload = () => {
+            updateImageDimensions(previewImage.naturalWidth, previewImage.naturalHeight);
+            // Limpa o handler após a execução para evitar chamadas futuras.
+            previewImage.onload = null;
         };
-        img.src = e.target.result;
+        previewImage.src = e.target.result;
     };
     
     reader.readAsDataURL(file);
