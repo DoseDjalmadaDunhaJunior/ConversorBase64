@@ -53,6 +53,15 @@ function handleFileSelect(e) {
 
 function handleFile(file) {
     currentFile = file;
+
+    // Otimização: Adiciona o listener de 'onload' diretamente na imagem de preview
+    // para obter as dimensões, evitando a criação de um objeto de imagem em memória
+    // desnecessário. O listener é atribuído ANTES de definir o 'src' para
+    // evitar race conditions com imagens cacheadas.
+    previewImage.onload = () => {
+        updateImageDimensions(previewImage.naturalWidth, previewImage.naturalHeight);
+        previewImage.onload = null; // Limpa o listener para a próxima imagem
+    };
     
     // Criar preview da imagem
     const reader = new FileReader();
@@ -70,13 +79,6 @@ function handleFile(file) {
         
         // Atualizar output base64
         updateBase64Output(e.target.result);
-        
-        // Criar objeto de imagem para obter dimensões
-        const img = new Image();
-        img.onload = () => {
-            updateImageDimensions(img.width, img.height);
-        };
-        img.src = e.target.result;
     };
     
     reader.readAsDataURL(file);
